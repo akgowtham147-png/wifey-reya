@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Reya 💖</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(135deg,#ff4e88,#ff99cc);
+font-family:Arial;
+text-align:center;
+color:white;
+}
+
+h1{
+margin-top:20vh;
+font-size:2.5rem;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff,0 0 20px #ff4e88;}
+to{text-shadow:0 0 25px #fff,0 0 50px #ff1a75;}
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+margin:15px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{background:#ff1a75;color:white;}
+#noBtn{background:white;color:#ff1a75;}
+
+button:hover{transform:scale(1.1);}
+
+.hearts,.sparkles{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+animation:float 6s linear infinite;
+}
+
+.heart:before,.heart:after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:inherit;
+border-radius:50%;
+}
+
+.heart:before{top:-10px;}
+.heart:after{left:-10px;}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(45deg);opacity:1;}
+100%{transform:translateY(-10vh) rotate(45deg);opacity:0;}
+}
+
+.sparkle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:spark 3s linear infinite;
+}
+
+@keyframes spark{
+0%{opacity:0;}
+50%{opacity:1;}
+100%{opacity:0;}
+}
+
+.click-heart{
+position:fixed;
+font-size:22px;
+animation:pop 1s forwards;
+}
+
+@keyframes pop{
+0%{transform:scale(0);opacity:1;}
+100%{transform:scale(2);opacity:0;}
+}
+
+#finalMessage{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff1a75,#ff66a3);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+<div class="sparkles"></div>
+
+<h1 id="question">Will you be my valentine pattottiee!!! Reya??? 💖</h1>
+
+<button id="yesBtn">YES 😍</button>
+<button id="noBtn">NO 😢</button>
+
+<div id="finalMessage">
+<h1>YOU SAID YESSSSS REYA 💕😭</h1>
+<p>Best day of my life 💖</p>
+</div>
+
+<script>
+let yesSize=18;
+
+// Floating hearts
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+heart.style.backgroundColor=`hsl(${Math.random()*360},100%,70%)`;
+document.querySelector(".hearts").appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},300);
+
+// Sparkles
+setInterval(()=>{
+const s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.querySelector(".sparkles").appendChild(s);
+setTimeout(()=>s.remove(),3000);
+},200);
+
+// Click hearts
+document.addEventListener("click",e=>{
+const h=document.createElement("div");
+h.className="click-heart";
+h.innerHTML="💖";
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+});
+
+// NO runs away & YES grows
+document.getElementById("noBtn").addEventListener("mouseover",function(){
+this.style.position="absolute";
+this.style.left=Math.random()*(window.innerWidth-100)+"px";
+this.style.top=Math.random()*(window.innerHeight-50)+"px";
+
+yesSize+=5;
+document.getElementById("yesBtn").style.fontSize=yesSize+"px";
+});
+
+// YES button FINAL BOSS
+document.getElementById("yesBtn").addEventListener("click",function(){
+
+// Heart explosion
+for(let i=0;i<80;i++){
+setTimeout(()=>{
+const h=document.createElement("div");
+h.className="click-heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*window.innerWidth+"px";
+h.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+},i*30);
+}
+
+// Fireworks
+for(let i=0;i<100;i++){
+setTimeout(()=>{
+const f=document.createElement("div");
+f.className="sparkle";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+f.style.width="6px";
+f.style.height="6px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),2000);
+},i*20);
+}
+
+setTimeout(()=>{
+document.getElementById("question").style.display="none";
+document.getElementById("yesBtn").style.display="none";
+document.getElementById("noBtn").style.display="none";
+document.getElementById("finalMessage").style.display="flex";
+},1500);
+
+});
+</script>
+
+</body>
+</html>
